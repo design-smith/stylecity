@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:stylecity/core/components/icons/app_icons.dart';
+import 'package:stylecity/core/components/icons/menu_icons.dart';
 import 'package:stylecity/core/theme/app_colors.dart';
 
 /// Bottom navigation menu — Figma node 263:289.
 /// Five items: Home, Location, Calendar, Chat, Profile.
-/// Active = dark (#181829), inactive = light grey (#D9D9D9). Selected tab uses solid icon, others use outline.
-/// Chat can show optional red notification badge. Bar has subtle shadow.
+/// Uses custom SVG icons from Figma design (MenuIcons).
+/// Active = dark (#191632 = text900), inactive = light grey (#C6C5CD = text200).
+/// Selected tab uses solid icon variant. Chat can show optional red notification badge.
+/// Bar has subtle shadow.
 class AppMenu extends StatelessWidget {
   const AppMenu({
     super.key,
@@ -18,21 +20,21 @@ class AppMenu extends StatelessWidget {
   final ValueChanged<int> onTap;
   final bool showChatBadge;
 
-  /// Figma: active icon color
-  static const Color _activeColor = Color(0xFF181829);
-  /// Figma: inactive icon color
-  static const Color _inactiveColor = Color(0xFFD9D9D9);
+  /// Figma: active icon color (#191632 = text900)
+  static const Color _activeColor = Color(0xFF191632);
+  /// Figma: inactive icon color (#C6C5CD = text200)
+  static const Color _inactiveColor = Color(0xFFC6C5CD);
 
   static const int _itemCount = 5;
-  static const double _iconSize = 24;
-  static const double _barHeight = 56;
+  static const double _iconSize = 20;
+  static const double _barHeight = 70; // 23px top + 20px icon + 27px bottom
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: _barHeight + MediaQuery.paddingOf(context).bottom,
       decoration: BoxDecoration(
         color: AppColors.white,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
         boxShadow: [
           BoxShadow(
             color: AppColors.softDropShadowColor,
@@ -43,68 +45,54 @@ class AppMenu extends StatelessWidget {
       ),
       child: SafeArea(
         top: false,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: List.generate(_itemCount, (index) {
-            final isSelected = currentIndex == index;
-            return Expanded(
-              child: _MenuItem(
-                icon: isSelected ? _solidIconFor(index) : _strokeIconFor(index),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(30, 23, 30, 27),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: List.generate(_itemCount, (index) {
+              final isSelected = currentIndex == index;
+              return _MenuItem(
+                iconWidget: _iconWidgetFor(index, isSelected),
                 color: isSelected ? _activeColor : _inactiveColor,
                 showBadge: index == 3 && showChatBadge,
                 onTap: () => onTap(index),
-              ),
-            );
-          }),
+              );
+            }),
+          ),
         ),
       ),
     );
   }
 
-  static IconData _strokeIconFor(int index) {
-    switch (index) {
-      case 0:
-        return AppIcons.strokeHome;
-      case 1:
-        return AppIcons.strokeLocation;
-      case 2:
-        return AppIcons.strokeCalendar;
-      case 3:
-        return AppIcons.strokeChat;
-      case 4:
-        return AppIcons.strokePerson;
-      default:
-        return AppIcons.strokeHome;
-    }
-  }
+  static Widget _iconWidgetFor(int index, bool isSelected) {
+    final color = isSelected ? _activeColor : _inactiveColor;
 
-  static IconData _solidIconFor(int index) {
     switch (index) {
       case 0:
-        return AppIcons.solidHome;
+        return MenuIcons.homeSolid(size: _iconSize, color: color);
       case 1:
-        return AppIcons.solidLocation;
+        return MenuIcons.locationSolid(size: _iconSize, color: color);
       case 2:
-        return AppIcons.solidCalendar;
+        return MenuIcons.calendarSolid(size: _iconSize, color: color);
       case 3:
-        return AppIcons.solidChat;
+        return MenuIcons.chatSolid(size: _iconSize, color: color);
       case 4:
-        return AppIcons.solidPerson;
+        return MenuIcons.personSolid(size: _iconSize, color: color);
       default:
-        return AppIcons.solidHome;
+        return MenuIcons.homeSolid(size: _iconSize, color: color);
     }
   }
 }
 
 class _MenuItem extends StatelessWidget {
   const _MenuItem({
-    required this.icon,
+    required this.iconWidget,
     required this.color,
     required this.showBadge,
     required this.onTap,
   });
 
-  final IconData icon;
+  final Widget iconWidget;
   final Color color;
   final bool showBadge;
   final VoidCallback onTap;
@@ -115,28 +103,28 @@ class _MenuItem extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
+        borderRadius: BorderRadius.circular(8),
         child: SizedBox(
-          height: AppMenu._barHeight,
-          child: Center(
-            child: Stack(
-              clipBehavior: Clip.none,
-              children: [
-                Icon(icon, size: AppMenu._iconSize, color: color),
-                if (showBadge)
-                  Positioned(
-                    top: -2,
-                    right: -2,
-                    child: Container(
-                      width: 8,
-                      height: 8,
-                      decoration: const BoxDecoration(
-                        color: AppColors.red500,
-                        shape: BoxShape.circle,
-                      ),
+          width: AppMenu._iconSize,
+          height: AppMenu._iconSize,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              iconWidget,
+              if (showBadge)
+                Positioned(
+                  top: -2,
+                  right: -2,
+                  child: Container(
+                    width: 8,
+                    height: 8,
+                    decoration: const BoxDecoration(
+                      color: AppColors.red500,
+                      shape: BoxShape.circle,
                     ),
                   ),
-              ],
-            ),
+                ),
+            ],
           ),
         ),
       ),

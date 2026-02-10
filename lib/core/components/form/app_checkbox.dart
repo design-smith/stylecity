@@ -20,7 +20,7 @@ class AppCheckbox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = activeColor ?? AppColors.primary500;
+    final color = activeColor ?? AppColors.green500;
 
     return SizedBox(
       width: _size,

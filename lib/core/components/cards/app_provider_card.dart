@@ -29,8 +29,8 @@ class AppProviderCard extends StatelessWidget {
   final VoidCallback? onTap;
   final VoidCallback? onBookTap;
 
-  static const double _radius = 12;
-  static const double _imageHeight = 160;
+  static const double _radius = 20;
+  static const double _imageHeight = 112;
 
   @override
   Widget build(BuildContext context) {
@@ -77,37 +77,45 @@ class AppProviderCard extends StatelessWidget {
                 ],
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+                padding: const EdgeInsets.fromLTRB(10, 10, 10, 10),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      name,
-                      style: AppTextStyles.textT2SemiBold.copyWith(color: AppColors.text900),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      address,
-                      style: AppTextStyles.textT3Regular.copyWith(color: AppColors.text500),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 8),
                     Row(
                       children: [
+                        Expanded(
+                          child: Text(
+                            name,
+                            style: AppTextStyles.textT1SemiBold.copyWith(color: AppColors.text900),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const SizedBox(width: 15),
                         _Stars(rating: rating),
-                        const SizedBox(width: 8),
+                      ],
+                    ),
+                    const SizedBox(height: 3),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            address,
+                            style: AppTextStyles.textT3Regular.copyWith(color: AppColors.text300),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const SizedBox(width: 15),
                         Icon(
                           AppIcons.strokeLocation,
-                          size: 14,
-                          color: AppColors.text500,
+                          size: 13,
+                          color: AppColors.text900,
                         ),
                         const SizedBox(width: 4),
                         Text(
                           distance,
-                          style: AppTextStyles.textT4Regular.copyWith(color: AppColors.text500),
+                          style: AppTextStyles.textT3Regular.copyWith(color: AppColors.text900),
                         ),
                       ],
                     ),
@@ -132,11 +140,13 @@ class _Stars extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: List.generate(5, (i) {
-        final filled = i < rating.floor() || (i == rating.floor() && rating % 1 >= 0.5);
-        return Icon(
-          filled ? Icons.star : Icons.star_border,
-          size: 16,
-          color: AppColors.yellow500,
+        return Padding(
+          padding: EdgeInsets.only(left: i > 0 ? 3 : 0),
+          child: Icon(
+            AppIcons.solidStar,
+            size: 12,
+            color: AppColors.yellow500,
+          ),
         );
       }),
     );

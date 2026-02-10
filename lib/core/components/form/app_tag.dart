@@ -25,8 +25,8 @@ class AppTag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final backgroundColor = selected ? AppColors.primary300 : AppColors.light600;
-    final textColor = selected ? AppColors.text900 : AppColors.text500;
+    final backgroundColor = selected ? AppColors.primary500 : AppColors.light600;
+    final textColor = selected ? AppColors.white : AppColors.text500;
 
     return Material(
       color: backgroundColor,

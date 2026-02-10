@@ -34,134 +34,124 @@ class AppProviderProfileCard extends StatelessWidget {
   final VoidCallback? onFavoriteTap;
 
   static const double _radius = 12;
-  static const double _avatarSize = 64;
+  static const double _avatarSize = 56;
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.white,
-      borderRadius: BorderRadius.circular(_radius),
-      shadowColor: AppColors.softDropShadowColor,
-      elevation: 0,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(_radius),
-        child: Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(_radius),
-            boxShadow: AppShadows.softDropShadow,
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(_radius),
-                    child: SizedBox(
-                      width: _avatarSize,
-                      height: _avatarSize,
-                      child: avatar,
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Row(
+          children: [
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                ClipOval(
+                  child: SizedBox(
+                    width: _avatarSize,
+                    height: _avatarSize,
+                    child: avatar,
+                  ),
+                ),
+                if (showFavorite)
+                  Positioned(
+                    top: 0,
+                    right: 0,
+                    child: GestureDetector(
+                      onTap: onFavoriteTap,
+                      child: Container(
+                        width: 24,
+                        height: 24,
+                        decoration: const BoxDecoration(
+                          color: AppColors.white,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          AppIcons.solidHeart,
+                          size: 16,
+                          color: AppColors.red500,
+                        ),
+                      ),
                     ),
                   ),
-                  if (showFavorite)
-                    Positioned(
-                      top: -4,
-                      right: -4,
-                      child: GestureDetector(
-                        onTap: onFavoriteTap,
-                        child: Container(
-                          padding: const EdgeInsets.all(4),
-                          decoration: const BoxDecoration(
-                            color: AppColors.white,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            AppIcons.solidHeart,
-                            size: 18,
-                            color: AppColors.red500,
-                          ),
-                        ),
-                      ),
-                    ),
+              ],
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    name,
+                    style: AppTextStyles.textT1SemiBold.copyWith(color: AppColors.text900),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    address,
+                    style: AppTextStyles.textT3Regular.copyWith(color: AppColors.text300),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ],
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      name,
-                      style: AppTextStyles.textT2SemiBold.copyWith(color: AppColors.text900),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      address,
-                      style: AppTextStyles.textT3Regular.copyWith(color: AppColors.text500),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 8),
-                    Row(
-                      children: [
-                        _Stars(rating: rating),
-                        const SizedBox(width: 8),
-                        Icon(
-                          AppIcons.strokeLocation,
-                          size: 14,
-                          color: AppColors.text500,
-                        ),
-                        const SizedBox(width: 4),
-                        Text(
-                          distance,
-                          style: AppTextStyles.textT4Regular.copyWith(color: AppColors.text500),
-                        ),
-                      ],
-                    ),
-                    if (onActionTap != null) ...[
-                      const SizedBox(height: 10),
-                      AppButton(
-                        variant: AppButtonVariant.primary,
-                        size: AppButtonSize.small,
-                        label: actionLabel,
-                        onPressed: onActionTap,
+            ),
+            const SizedBox(width: 12),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                if (rating > 0)
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        AppIcons.solidStar,
+                        size: 16,
+                        color: AppColors.yellow500,
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        rating.toStringAsFixed(1),
+                        style: AppTextStyles.textT3Regular.copyWith(color: AppColors.text900),
                       ),
                     ],
+                  ),
+                const SizedBox(height: 8),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      AppIcons.strokeLocation,
+                      size: 14,
+                      color: AppColors.text900,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      distance,
+                      style: AppTextStyles.textT3Regular.copyWith(color: AppColors.text900),
+                    ),
                   ],
                 ),
-              ),
-            ],
-          ),
+                if (onActionTap != null) ...[
+                  const SizedBox(height: 8),
+                  SizedBox(
+                    height: 32,
+                    child: AppButton(
+                      variant: AppButtonVariant.primary,
+                      size: AppButtonSize.small,
+                      label: actionLabel,
+                      onPressed: onActionTap,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ],
         ),
       ),
-    );
-  }
-}
-
-class _Stars extends StatelessWidget {
-  const _Stars({required this.rating});
-
-  final double rating;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: List.generate(5, (i) {
-        final filled = i < rating.floor() || (i == rating.floor() && rating % 1 >= 0.5);
-        return Icon(
-          filled ? Icons.star : Icons.star_border,
-          size: 16,
-          color: AppColors.yellow500,
-        );
-      }),
     );
   }
 }

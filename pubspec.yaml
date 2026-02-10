@@ -38,6 +38,9 @@ dependencies:
   # Navigation
   go_router: ^14.6.2
 
+  # SVG Support for custom Figma icons
+  flutter_svg: ^2.0.10
+
   # Fonts (Poppins — Figma design token typography)
   google_fonts: ^6.2.1
 

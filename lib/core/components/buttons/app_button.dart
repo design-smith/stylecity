@@ -15,6 +15,7 @@ class AppButton extends StatelessWidget {
     this.leadingIcon,
     this.trailingIcon,
     this.onPressed,
+    this.isCircular = false,
   }) : assert(
          label != null || icon != null,
          'Either label or icon must be provided',
@@ -27,6 +28,7 @@ class AppButton extends StatelessWidget {
   final Widget? leadingIcon;
   final Widget? trailingIcon;
   final VoidCallback? onPressed;
+  final bool isCircular;
 
   bool get _isIconOnly => label == null && icon != null;
 
@@ -34,7 +36,9 @@ class AppButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final (backgroundColor, foregroundColor, borderColor) = _resolveColors();
     final (height, horizontalPadding) = _resolveSizing();
-    final borderRadius = BorderRadius.circular(12);
+    final borderRadius = isCircular && _isIconOnly
+        ? BorderRadius.circular(height / 2)
+        : BorderRadius.circular(15);
 
     if (_isIconOnly) {
       return Material(
@@ -54,7 +58,7 @@ class AppButton extends StatelessWidget {
                   : null,
             ),
             child: IconTheme.merge(
-              data: IconThemeData(color: foregroundColor, size: 20),
+              data: IconThemeData(color: foregroundColor, size: _iconSize),
               child: icon!,
             ),
           ),
@@ -92,11 +96,11 @@ class AppButton extends StatelessWidget {
                   data: IconThemeData(color: foregroundColor, size: _iconSize),
                   child: leadingIcon!,
                 ),
-                SizedBox(width: _iconSize * 0.5),
+                const SizedBox(width: 8),
               ],
               Text(label!, style: textStyle),
               if (trailingIcon != null) ...[
-                SizedBox(width: _iconSize * 0.5),
+                const SizedBox(width: 8),
                 IconTheme.merge(
                   data: IconThemeData(color: foregroundColor, size: _iconSize),
                   child: trailingIcon!,
@@ -138,7 +142,7 @@ class AppButton extends StatelessWidget {
       case AppButtonSize.medium:
         return (40, 20);
       case AppButtonSize.big:
-        return (48, 24);
+        return (58, 33);
     }
   }
 }

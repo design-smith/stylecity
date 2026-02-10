@@ -1,0 +1,147 @@
+import 'package:flutter/material.dart';
+import 'package:stylecity/core/theme/app_colors.dart';
+
+/// Social authentication button types
+enum SocialAuthType {
+  facebook,
+  google,
+  phone,
+  email,
+}
+
+/// Social auth button widget with border and icon
+/// Used in login screens for third-party authentication
+class SocialAuthButton extends StatelessWidget {
+  final SocialAuthType type;
+  final VoidCallback onTap;
+
+  const SocialAuthButton({
+    super.key,
+    required this.type,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
+        width: 50,
+        height: 50,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: AppColors.text100,
+            width: 1,
+          ),
+        ),
+        child: Center(child: _buildIcon()),
+      ),
+    );
+  }
+
+  Widget _buildIcon() {
+    switch (type) {
+      case SocialAuthType.facebook:
+        return const _FacebookIcon();
+      case SocialAuthType.google:
+        return const _GoogleIcon();
+      case SocialAuthType.phone:
+        return const _PhoneIcon();
+      case SocialAuthType.email:
+        return const _EmailIcon();
+    }
+  }
+}
+
+/// Facebook icon SVG
+class _FacebookIcon extends StatelessWidget {
+  const _FacebookIcon();
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 18,
+      height: 18,
+      child: CustomPaint(
+        painter: _FacebookIconPainter(),
+      ),
+    );
+  }
+}
+
+class _FacebookIconPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..style = PaintingStyle.fill;
+
+    // Blue background circle
+    paint.color = const Color(0xFF1877F2);
+    canvas.drawCircle(Offset(size.width / 2, size.height / 2), size.width / 2, paint);
+
+    // White 'f' logo (simplified path)
+    paint.color = Colors.white;
+    final path = Path();
+    path.moveTo(size.width * 0.625, size.height * 0.645);
+    path.lineTo(size.width * 0.695, size.height * 0.5);
+    path.lineTo(size.width * 0.625, size.height * 0.5);
+    path.lineTo(size.width * 0.625, size.height * 0.39);
+    path.lineTo(size.width * 0.75, size.height * 0.205);
+    path.lineTo(size.width * 0.625, size.height * 0.205);
+    path.lineTo(size.width * 0.47, size.height * 0.39);
+    path.lineTo(size.width * 0.47, size.height * 0.5);
+    path.lineTo(size.width * 0.35, size.height * 0.5);
+    path.lineTo(size.width * 0.35, size.height * 0.645);
+    path.lineTo(size.width * 0.47, size.height * 0.645);
+    path.lineTo(size.width * 0.47, size.height);
+    path.lineTo(size.width * 0.625, size.height);
+    path.close();
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+/// Google icon SVG
+class _GoogleIcon extends StatelessWidget {
+  const _GoogleIcon();
+
+  @override
+  Widget build(BuildContext context) {
+    return Image.network(
+      'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHZpZXdCb3g9IjAgMCAxOCAxOCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzI1ODhfMjY1MykiPgo8cGF0aCBkPSJNMTcuODI0NyA5LjIwNzMxQzE3LjgyNDcgOC41OTU1MiAxNy43NzUxIDcuOTgwNDEgMTcuNjY5MyA3LjM3ODU0SDkuMTgwMThWMTAuODQ0M0gxNC4wNDE1QzEzLjgzOTcgMTEuOTYyIDEzLjE5MTYgMTIuOTUwOCAxMi4yNDI1IDEzLjU3OTJWMTUuODI3OUgxNS4xNDI3QzE2Ljg0NTggMTQuMjYwNCAxNy44MjQ3IDExLjk0NTUgMTcuODI0NyA5LjIwNzMxWiIgZmlsbD0iIzQyODVGNCIvPgo8cGF0aCBkPSJNOS4xNzk4MyAxOC4wMDA2QzExLjYwNzIgMTguMDAwNiAxMy42NTQyIDE3LjIwMzYgMTUuMTQ1NyAxNS44Mjc5TDEyLjI0NTQgMTMuNTc5MkMxMS40Mzg1IDE0LjEyODEgMTAuMzk2OCAxNC40MzkgOS4xODMxNCAxNC40MzlDNi44MzUxNyAxNC40MzkgNC44NDQzNSAxMi44NTQ5IDQuMTMwMDQgMTAuNzI1MkgxLjEzNzIxVjEzLjA0MzRDMi42NjUwNCAxNi4wODI2IDUuNzc2OTMgMTguMDAwNiA5LjE3OTgzIDE4LjAwMDZWMTguMDAwNloiIGZpbGw9IiMzNEE4NTMiLz4KPHBhdGggZD0iTTQuMTI3MDggMTAuNzI1MkMzLjc1MDA4IDkuNjA3MzkgMy43NTAwOCA4LjM5NzAzIDQuMTI3MDggNy4yNzkyN1Y0Ljk2MTA2SDEuMTM3NTVDLTATODQ5NSA3LjUwNDE0IC0wLjEzODk1IDEwLjUwMDMgMS4xMzc1NSAxMy4wNDM0TDQuMTI3MDggMTAuNzI1MlYxMC43MjUyWiIgZmlsbD0iI0ZCQkMwNCIvPgo8cGF0aCBkPSJNOS4xNzk4MyAzLjU2MjI1QzEwLjQ2MjkgMy41NDI0IDExLjcwMzEgNC4wMjUyMyAxMi42MzIzIDQuOTExNUwxNS4yMDE5IDIuMzQxOTZDMTMuNTc0OCAwLjgxNDEyOSAxMS40MTU0IC0wLjAyNTg0OTUgOS4xNzk4MyAwLjAwMDYwNjQ5OUM1Ljc3NjkzIDAuMDAwNjA2NDk5IDIuNjY1MDQgMS45MTg2NyAxLjEzNzIxIDQuOTYxMTFMNC4xMjY3MyA3LjI3OTMxQzQuODM3NzQgNS4xNDYzIDYuODMxODYgMy41NjIyNSA5LjE3OTgzIDMuNTYyMjVWMy41NjIyNVoiIGZpbGw9IiNFQTQzMzUiLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF8yNTg4XzI2NTMiPgo8cmVjdCB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+',
+      width: 18,
+      height: 18,
+    );
+  }
+}
+
+/// Phone icon
+class _PhoneIcon extends StatelessWidget {
+  const _PhoneIcon();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Icon(
+      Icons.phone_outlined,
+      color: AppColors.text900,
+      size: 18,
+    );
+  }
+}
+
+/// Email icon
+class _EmailIcon extends StatelessWidget {
+  const _EmailIcon();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Icon(
+      Icons.email_outlined,
+      color: AppColors.text900,
+      size: 18,
+    );
+  }
+}

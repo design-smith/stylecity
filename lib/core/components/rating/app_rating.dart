@@ -20,19 +20,21 @@ class AppRating extends StatelessWidget {
   final Color? filledColor;
   final Color? unfilledColor;
 
-  /// Small size — Figma Rating/Small/LightMode (356-2779).
-  static const double sizeSmall = 16;
-  /// Default/medium size — Figma Rating/Icon/LightMode (79-2226).
-  static const double sizeMedium = 20;
-  static const double sizeLarge = 24;
+  /// Small size — Figma Rating/Small/LightMode (10px stars, 14px spacing).
+  static const double sizeSmall = 10;
+  /// Default/medium size — Figma Rating/Icon/LightMode (12px stars, 15px spacing).
+  static const double sizeMedium = 12;
+  static const double sizeLarge = 16;
 
-  static const Color _defaultFilled = AppColors.yellow500;
-  static const Color _defaultUnfilled = AppColors.light600;
+  static const Color _defaultFilled = AppColors.yellow500; // #FFAB36
+  static const Color _defaultUnfilled = Color(0xFFEBEBEB);
 
   @override
   Widget build(BuildContext context) {
     final filled = filledColor ?? _defaultFilled;
     final unfilled = unfilledColor ?? _defaultUnfilled;
+    // Figma spacing: 15px for 12px stars, 14px for 10px stars
+    final spacing = size <= sizeSmall ? 4.0 : (size <= sizeMedium ? 3.0 : 4.0);
 
     return Row(
       mainAxisSize: MainAxisSize.min,
@@ -41,7 +43,7 @@ class AppRating extends StatelessWidget {
         final isFilled = value >= starValue;
         final isHalf = value > i && value < starValue;
         return Padding(
-          padding: EdgeInsets.only(right: i < maxStars - 1 ? 4 : 0),
+          padding: EdgeInsets.only(right: i < maxStars - 1 ? spacing : 0),
           child: isHalf
               ? _HalfStar(size: size, filledColor: filled, unfilledColor: unfilled)
               : Icon(
